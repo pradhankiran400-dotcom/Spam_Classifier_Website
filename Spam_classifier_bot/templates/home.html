@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spam Guard AI Chat</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+    <div class="app-window">
+        <header class="chat-header">
+            <div class="avatar">🤖</div>
+            <div class="header-text">
+                <h2>Spam Guard AI</h2>
+                <p>Always Online 🟢</p>
+            </div>
+        </header>
+
+        <div class="chat-box" id="chatBox">
+            <div class="message ai-message">
+                <p>Hello! 👋 Koi bhi suspicious SMS ya Email mujhe send karo, main bataunga ki wo Spam hai ya nahi!</p>
+            </div>
+
+            {% if message %}
+            <div class="message-row user-row">
+                <div class="message user-message">
+                    <p>{{ message }}</p>
+                </div>
+            </div>
+
+            <div class="message-row ai-row">
+                <div class="message ai-message {% if is_spam %}spam-bubble{% endif %}">
+                    {% if is_spam %}
+                        <p><strong>🚨 ALERT:</strong> Yeh message ek Spam lag raha hai! Is link par click mat karna.</p>
+                    {% else %}
+                        <p><strong>✅ SAFE:</strong> Yeh message bilkul safe lag raha hai (Not Spam).</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <form action="/predict" method="post" class="chat-input-area">
+            <input type="text" name="message" placeholder="Type a message..." required autocomplete="off" autofocus>
+            <button type="submit" class="send-btn">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="white">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <script>
+        var chatBox = document.getElementById("chatBox");
+        chatBox.scrollTop = chatBox.scrollHeight;
+    </script>
+</body>
+</html>
